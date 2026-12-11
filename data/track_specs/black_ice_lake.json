@@ -1,0 +1,63 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "circuit",
+    "mood": "night",
+    "wetness": 0.0
+  },
+  "ground": "snow",
+  "ground_texture": "snow",
+  "id": "black_ice_lake",
+  "modes": [
+    "circuit",
+    "time_trial",
+    "drift"
+  ],
+  "name": "Black Ice Lake",
+  "points": [
+    [
+      380,
+      300
+    ],
+    [
+      1200,
+      300
+    ],
+    [
+      1350,
+      420
+    ],
+    [
+      1300,
+      620
+    ],
+    [
+      1050,
+      700
+    ],
+    [
+      800,
+      600
+    ],
+    [
+      550,
+      720
+    ],
+    [
+      330,
+      620
+    ],
+    [
+      280,
+      420
+    ]
+  ],
+  "road_texture": "ice",
+  "road_width": 160,
+  "size": [
+    100,
+    64
+  ],
+  "surface": "ice"
+}

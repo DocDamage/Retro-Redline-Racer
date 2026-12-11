@@ -1,0 +1,51 @@
+{
+  "closed": true,
+  "ground": "grass",
+  "ground_texture": "grass2",
+  "id": "copper_rally",
+  "name": "Copper Rally",
+  "points": [
+    [
+      600,
+      220
+    ],
+    [
+      1120,
+      220
+    ],
+    [
+      1360,
+      460
+    ],
+    [
+      1300,
+      820
+    ],
+    [
+      1100,
+      970
+    ],
+    [
+      450,
+      930
+    ],
+    [
+      210,
+      690
+    ],
+    [
+      230,
+      430
+    ],
+    [
+      410,
+      220
+    ]
+  ],
+  "road_width": 128,
+  "size": [
+    100,
+    72
+  ],
+  "surface": "dirt"
+}

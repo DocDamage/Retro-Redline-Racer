@@ -1,0 +1,66 @@
+{
+  "closed": false,
+  "defaults": {
+    "laps": 1,
+    "mode": "rally",
+    "mood": "sunset",
+    "wetness": 0.0
+  },
+  "ground": "sand",
+  "ground_texture": "sand_clean",
+  "id": "ash_plain",
+  "modes": [
+    "rally"
+  ],
+  "name": "Ash Plain Stage",
+  "points": [
+    [
+      350,
+      250
+    ],
+    [
+      700,
+      250
+    ],
+    [
+      1010,
+      423
+    ],
+    [
+      1280,
+      423
+    ],
+    [
+      1530,
+      645
+    ],
+    [
+      1785,
+      645
+    ],
+    [
+      1915,
+      810
+    ]
+  ],
+  "reverse_open": true,
+  "road_texture": "dirt_2",
+  "road_width": 144,
+  "size": [
+    140,
+    73
+  ],
+  "surface": "dirt",
+  "zones": [
+    {
+      "rect": [
+        1248,
+        394,
+        233,
+        143
+      ],
+      "surface": "sand",
+      "texture": "sand"
+    }
+  ]
+}

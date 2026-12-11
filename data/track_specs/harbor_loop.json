@@ -1,0 +1,88 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "circuit",
+    "mood": "night",
+    "wetness": 0.35
+  },
+  "ground": "dirt",
+  "ground_texture": "dirt_2",
+  "hazards": [
+    {
+      "kind": "puddle",
+      "rect": [
+        1264,
+        750,
+        48,
+        28
+      ]
+    }
+  ],
+  "id": "harbor_loop",
+  "name": "Harbor Loop",
+  "pits": [
+    {
+      "heading": 0,
+      "rect": [
+        756,
+        192,
+        175,
+        33
+      ]
+    }
+  ],
+  "points": [
+    [
+      650,
+      245
+    ],
+    [
+      1270,
+      245
+    ],
+    [
+      1510,
+      420
+    ],
+    [
+      1510,
+      620
+    ],
+    [
+      1280,
+      795
+    ],
+    [
+      1000,
+      795
+    ],
+    [
+      820,
+      1010
+    ],
+    [
+      480,
+      1010
+    ],
+    [
+      245,
+      815
+    ],
+    [
+      245,
+      430
+    ],
+    [
+      440,
+      245
+    ]
+  ],
+  "road_texture": "race_track_2",
+  "road_width": 136,
+  "size": [
+    112,
+    81
+  ],
+  "surface": "asphalt"
+}

@@ -1,0 +1,65 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "drift",
+    "mood": "sunset",
+    "wetness": 0.0
+  },
+  "ground": "grass",
+  "ground_texture": "grass2",
+  "id": "cedar_sprint",
+  "name": "Cedar Sprint",
+  "points": [
+    [
+      572,
+      216
+    ],
+    [
+      861,
+      216
+    ],
+    [
+      1060,
+      366
+    ],
+    [
+      1160,
+      542
+    ],
+    [
+      1050,
+      720
+    ],
+    [
+      844,
+      838
+    ],
+    [
+      565,
+      838
+    ],
+    [
+      344,
+      926
+    ],
+    [
+      188,
+      778
+    ],
+    [
+      185,
+      466
+    ],
+    [
+      370,
+      216
+    ]
+  ],
+  "road_width": 128,
+  "size": [
+    86,
+    69
+  ],
+  "surface": "asphalt"
+}

@@ -1,0 +1,26 @@
+{
+  "closed": false,
+  "ground": "grass",
+  "ground_texture": "grass3",
+  "id": "quarter_mile",
+  "modes": [
+    "drag"
+  ],
+  "name": "Quarter Mile",
+  "points": [
+    [
+      350,
+      288
+    ],
+    [
+      2361.68,
+      288
+    ]
+  ],
+  "road_width": 128,
+  "size": [
+    180,
+    36
+  ],
+  "surface": "asphalt"
+}

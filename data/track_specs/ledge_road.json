@@ -1,0 +1,53 @@
+{
+  "closed": false,
+  "defaults": {
+    "laps": 1,
+    "mode": "rally",
+    "mood": "night",
+    "wetness": 0.15
+  },
+  "ground": "sand",
+  "ground_texture": "sand",
+  "id": "ledge_road",
+  "modes": [
+    "rally"
+  ],
+  "name": "Ledge Road",
+  "points": [
+    [
+      350,
+      289
+    ],
+    [
+      865,
+      289
+    ],
+    [
+      1132,
+      464
+    ],
+    [
+      1401,
+      464
+    ],
+    [
+      1590,
+      620
+    ],
+    [
+      1810,
+      620
+    ],
+    [
+      2000,
+      780
+    ]
+  ],
+  "reverse_open": true,
+  "road_width": 128,
+  "size": [
+    147,
+    76
+  ],
+  "surface": "asphalt"
+}

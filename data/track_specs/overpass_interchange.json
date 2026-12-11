@@ -1,0 +1,108 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "circuit",
+    "mood": "day",
+    "wetness": 0.0
+  },
+  "ground": "grass",
+  "ground_texture": "grass3",
+  "id": "overpass_interchange",
+  "modes": [
+    "circuit",
+    "time_trial",
+    "elimination",
+    "drift"
+  ],
+  "name": "Overpass Interchange",
+  "points": [
+    [
+      796,
+      964
+    ],
+    [
+      1316,
+      444
+    ],
+    [
+      1516,
+      364
+    ],
+    [
+      1736,
+      444
+    ],
+    [
+      1796,
+      704
+    ],
+    [
+      1736,
+      964
+    ],
+    [
+      1516,
+      1044
+    ],
+    [
+      1316,
+      964
+    ],
+    [
+      796,
+      444
+    ],
+    [
+      596,
+      364
+    ],
+    [
+      376,
+      444
+    ],
+    [
+      316,
+      704
+    ],
+    [
+      376,
+      964
+    ],
+    [
+      596,
+      1044
+    ]
+  ],
+  "road_texture": "race_track_2",
+  "road_width": 128,
+  "size": [
+    124,
+    78
+  ],
+  "structures": [
+    {
+      "heading": -0.785398,
+      "kind": "bridge",
+      "length": 352,
+      "p": [
+        1056,
+        704
+      ],
+      "ramp": 96,
+      "width": 120
+    },
+    {
+      "heading": 1.341692,
+      "kind": "ramp",
+      "length": 36,
+      "lift": 0.6,
+      "p": [
+        1766,
+        574
+      ],
+      "width": 104
+    }
+  ],
+  "surface": "asphalt"
+}

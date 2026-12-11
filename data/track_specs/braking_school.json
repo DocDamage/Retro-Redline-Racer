@@ -1,0 +1,25 @@
+{
+  "closed": false,
+  "ground": "grass",
+  "id": "braking_school",
+  "modes": [
+    "rally"
+  ],
+  "name": "Braking School",
+  "points": [
+    [
+      350,
+      288
+    ],
+    [
+      1020,
+      288
+    ]
+  ],
+  "road_width": 128,
+  "size": [
+    86,
+    36
+  ],
+  "surface": "asphalt"
+}

@@ -1,0 +1,90 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "elimination",
+    "mood": "night",
+    "wetness": 0.65
+  },
+  "ground": "grass",
+  "ground_texture": "grass3",
+  "hazards": [
+    {
+      "kind": "puddle",
+      "rect": [
+        1350,
+        537,
+        58,
+        42
+      ]
+    },
+    {
+      "kind": "oil",
+      "rect": [
+        676,
+        1002,
+        47,
+        19
+      ]
+    }
+  ],
+  "id": "rainmarket",
+  "name": "Rainmarket",
+  "points": [
+    [
+      620,
+      219
+    ],
+    [
+      1160,
+      219
+    ],
+    [
+      1400,
+      427
+    ],
+    [
+      1400,
+      637
+    ],
+    [
+      1190,
+      833
+    ],
+    [
+      1040,
+      1000
+    ],
+    [
+      654,
+      1000
+    ],
+    [
+      520,
+      826
+    ],
+    [
+      290,
+      826
+    ],
+    [
+      198,
+      612
+    ],
+    [
+      198,
+      421
+    ],
+    [
+      421,
+      219
+    ]
+  ],
+  "road_texture": "race_track_2",
+  "road_width": 128,
+  "size": [
+    107,
+    79
+  ],
+  "surface": "asphalt"
+}

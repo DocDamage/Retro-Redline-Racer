@@ -1,0 +1,62 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "drift",
+    "mood": "sunset",
+    "wetness": 0.0
+  },
+  "ground": "sand",
+  "ground_texture": "sand_clean",
+  "id": "quarry_drift",
+  "name": "Quarry Drift",
+  "points": [
+    [
+      610,
+      245
+    ],
+    [
+      974,
+      245
+    ],
+    [
+      1192,
+      381
+    ],
+    [
+      1220,
+      590
+    ],
+    [
+      1016,
+      759
+    ],
+    [
+      790,
+      875
+    ],
+    [
+      440,
+      875
+    ],
+    [
+      240,
+      698
+    ],
+    [
+      214,
+      450
+    ],
+    [
+      395,
+      245
+    ]
+  ],
+  "road_texture": "race_track_2",
+  "road_width": 160,
+  "size": [
+    91,
+    74
+  ],
+  "surface": "asphalt"
+}

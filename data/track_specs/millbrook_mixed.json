@@ -1,0 +1,91 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "circuit",
+    "mood": "day",
+    "wetness": 0.0
+  },
+  "ground": "grass",
+  "ground_texture": "grass3",
+  "id": "millbrook_mixed",
+  "name": "Millbrook Mixed",
+  "points": [
+    [
+      695,
+      253
+    ],
+    [
+      1290,
+      253
+    ],
+    [
+      1562,
+      489
+    ],
+    [
+      1610,
+      716
+    ],
+    [
+      1389,
+      926
+    ],
+    [
+      1160,
+      926
+    ],
+    [
+      990,
+      1100
+    ],
+    [
+      505,
+      1060
+    ],
+    [
+      252,
+      857
+    ],
+    [
+      222,
+      606
+    ],
+    [
+      346,
+      405
+    ],
+    [
+      485,
+      253
+    ]
+  ],
+  "road_width": 136,
+  "size": [
+    118,
+    83
+  ],
+  "surface": "dirt",
+  "zones": [
+    {
+      "rect": [
+        1050,
+        190,
+        400,
+        140
+      ],
+      "surface": "asphalt",
+      "texture": "race_track_2"
+    },
+    {
+      "rect": [
+        237,
+        820,
+        184,
+        175
+      ],
+      "surface": "sand",
+      "texture": "sand_clean"
+    }
+  ]
+}

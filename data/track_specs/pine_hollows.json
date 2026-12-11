@@ -1,0 +1,78 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "circuit",
+    "mood": "day",
+    "wetness": 0.1
+  },
+  "ground": "grass",
+  "ground_texture": "grass2",
+  "id": "pine_hollows",
+  "name": "Pine Hollows",
+  "points": [
+    [
+      541,
+      228
+    ],
+    [
+      860,
+      228
+    ],
+    [
+      1110,
+      353
+    ],
+    [
+      1190,
+      527
+    ],
+    [
+      1080,
+      756
+    ],
+    [
+      820,
+      912
+    ],
+    [
+      542,
+      912
+    ],
+    [
+      411,
+      735
+    ],
+    [
+      214,
+      665
+    ],
+    [
+      214,
+      400
+    ],
+    [
+      345,
+      228
+    ]
+  ],
+  "road_texture": "dirt_2",
+  "road_width": 128,
+  "size": [
+    96,
+    70
+  ],
+  "surface": "dirt",
+  "zones": [
+    {
+      "rect": [
+        955,
+        304,
+        148,
+        175
+      ],
+      "surface": "grass",
+      "texture": "grass2"
+    }
+  ]
+}

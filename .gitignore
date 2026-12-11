@@ -1,0 +1,14 @@
+# Godot / build output
+.godot/
+build/
+
+# Third-party and purchased asset packs stay local: this repository is public
+# and redistribution permission for them is not confirmed. Import them with
+# tools/import_assets.py (see README).
+assets/
+.sprite_sources/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc

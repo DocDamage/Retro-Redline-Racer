@@ -1,0 +1,81 @@
+{
+  "closed": false,
+  "defaults": {
+    "laps": 1,
+    "mode": "rally",
+    "mood": "sunset",
+    "wetness": 0.0
+  },
+  "ground": "sand",
+  "ground_texture": "sand",
+  "id": "canyon_leap",
+  "modes": [
+    "rally"
+  ],
+  "name": "Canyon Leap",
+  "points": [
+    [
+      350,
+      300
+    ],
+    [
+      900,
+      300
+    ],
+    [
+      1250,
+      560
+    ],
+    [
+      1700,
+      560
+    ],
+    [
+      1950,
+      800
+    ]
+  ],
+  "reverse_open": true,
+  "road_texture": "race_track_3",
+  "road_width": 136,
+  "size": [
+    140,
+    66
+  ],
+  "structures": [
+    {
+      "heading": 0.0,
+      "kind": "ramp",
+      "length": 40,
+      "lift": 1.0,
+      "p": [
+        800,
+        300
+      ],
+      "width": 112
+    },
+    {
+      "heading": 0.638551,
+      "kind": "bridge",
+      "length": 300,
+      "p": [
+        1075,
+        430
+      ],
+      "ramp": 90,
+      "width": 120
+    },
+    {
+      "heading": 0.0,
+      "kind": "ramp",
+      "length": 40,
+      "lift": 0.8,
+      "p": [
+        1400,
+        560
+      ],
+      "width": 112
+    }
+  ],
+  "surface": "dirt"
+}

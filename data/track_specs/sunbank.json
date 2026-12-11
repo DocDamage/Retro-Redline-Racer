@@ -1,0 +1,92 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 4,
+    "mode": "circuit",
+    "mood": "sunset",
+    "wetness": 0.0
+  },
+  "ground": "sand",
+  "ground_texture": "sand_clean",
+  "id": "sunbank",
+  "name": "Sunbank Circuit",
+  "pits": [
+    {
+      "heading": 0,
+      "rect": [
+        970,
+        179,
+        234,
+        40
+      ]
+    }
+  ],
+  "points": [
+    [
+      830,
+      243
+    ],
+    [
+      2040,
+      243
+    ],
+    [
+      2258,
+      453
+    ],
+    [
+      2290,
+      713
+    ],
+    [
+      2055,
+      996
+    ],
+    [
+      1740,
+      1107
+    ],
+    [
+      1050,
+      1107
+    ],
+    [
+      810,
+      968
+    ],
+    [
+      442,
+      968
+    ],
+    [
+      217,
+      744
+    ],
+    [
+      230,
+      514
+    ],
+    [
+      534,
+      243
+    ]
+  ],
+  "road_width": 160,
+  "size": [
+    158,
+    87
+  ],
+  "surface": "asphalt",
+  "zones": [
+    {
+      "rect": [
+        1985,
+        946,
+        143,
+        111
+      ],
+      "surface": "sand",
+      "texture": "sand"
+    }
+  ]
+}

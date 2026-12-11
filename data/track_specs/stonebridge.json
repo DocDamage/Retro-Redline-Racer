@@ -1,0 +1,65 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 2,
+    "mode": "time_trial",
+    "mood": "day",
+    "wetness": 0.0
+  },
+  "ground": "grass",
+  "ground_texture": "grass3",
+  "id": "stonebridge",
+  "name": "Stonebridge Club",
+  "points": [
+    [
+      610,
+      245
+    ],
+    [
+      972,
+      245
+    ],
+    [
+      1181,
+      431
+    ],
+    [
+      1040,
+      612
+    ],
+    [
+      1154,
+      826
+    ],
+    [
+      958,
+      1001
+    ],
+    [
+      484,
+      1001
+    ],
+    [
+      251,
+      847
+    ],
+    [
+      200,
+      622
+    ],
+    [
+      240,
+      422
+    ],
+    [
+      443,
+      245
+    ]
+  ],
+  "road_width": 128,
+  "size": [
+    97,
+    73
+  ],
+  "surface": "asphalt"
+}

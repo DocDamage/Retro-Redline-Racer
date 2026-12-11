@@ -1,0 +1,37 @@
+{
+  "closed": false,
+  "ground": "grass",
+  "id": "ridge_stage",
+  "modes": [
+    "rally"
+  ],
+  "name": "Ridge Stage",
+  "points": [
+    [
+      350,
+      280
+    ],
+    [
+      780,
+      280
+    ],
+    [
+      1120,
+      590
+    ],
+    [
+      1450,
+      850
+    ],
+    [
+      1630,
+      850
+    ]
+  ],
+  "road_width": 128,
+  "size": [
+    120,
+    72
+  ],
+  "surface": "dirt"
+}

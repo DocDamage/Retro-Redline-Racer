@@ -1,0 +1,69 @@
+{
+  "closed": false,
+  "defaults": {
+    "laps": 1,
+    "mode": "rally",
+    "mood": "day",
+    "wetness": 0.1
+  },
+  "ground": "grass",
+  "ground_texture": "grass2",
+  "id": "switchback_pass",
+  "modes": [
+    "rally"
+  ],
+  "name": "Switchback Pass",
+  "points": [
+    [
+      365,
+      245
+    ],
+    [
+      1290,
+      245
+    ],
+    [
+      1490,
+      402
+    ],
+    [
+      1310,
+      560
+    ],
+    [
+      655,
+      560
+    ],
+    [
+      444,
+      760
+    ],
+    [
+      642,
+      962
+    ],
+    [
+      1680,
+      962
+    ]
+  ],
+  "reverse_open": true,
+  "road_width": 144,
+  "size": [
+    132,
+    79
+  ],
+  "surface": "dirt",
+  "zones": [
+    {
+      "rect": [
+        1282,
+        345,
+        150,
+        126
+      ],
+      "surface": "sand",
+      "texture": "sand"
+    }
+  ]
+}

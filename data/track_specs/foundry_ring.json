@@ -1,0 +1,76 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 4,
+    "mode": "circuit",
+    "mood": "sunset",
+    "wetness": 0
+  },
+  "ground": "dirt",
+  "ground_texture": "dirt_1",
+  "id": "foundry_ring",
+  "name": "Foundry Ring",
+  "pits": [
+    {
+      "heading": 0,
+      "rect": [
+        1070,
+        172,
+        215,
+        36
+      ]
+    }
+  ],
+  "points": [
+    [
+      760,
+      233
+    ],
+    [
+      1830,
+      233
+    ],
+    [
+      2070,
+      377
+    ],
+    [
+      2150,
+      570
+    ],
+    [
+      1990,
+      748
+    ],
+    [
+      1740,
+      849
+    ],
+    [
+      470,
+      849
+    ],
+    [
+      238,
+      704
+    ],
+    [
+      184,
+      506
+    ],
+    [
+      344,
+      330
+    ],
+    [
+      510,
+      233
+    ]
+  ],
+  "road_width": 152,
+  "size": [
+    147,
+    70
+  ],
+  "surface": "asphalt"
+}

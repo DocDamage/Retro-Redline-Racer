@@ -1,0 +1,52 @@
+{
+  "closed": true,
+  "ground": "sand",
+  "ground_texture": "sand_clean",
+  "id": "desert_dunes",
+  "name": "Desert Dunes",
+  "points": [
+    [
+      590,
+      240
+    ],
+    [
+      1120,
+      240
+    ],
+    [
+      1360,
+      480
+    ],
+    [
+      1320,
+      800
+    ],
+    [
+      1100,
+      970
+    ],
+    [
+      420,
+      970
+    ],
+    [
+      210,
+      740
+    ],
+    [
+      210,
+      450
+    ],
+    [
+      420,
+      240
+    ]
+  ],
+  "road_texture": "sand",
+  "road_width": 144,
+  "size": [
+    100,
+    72
+  ],
+  "surface": "sand"
+}

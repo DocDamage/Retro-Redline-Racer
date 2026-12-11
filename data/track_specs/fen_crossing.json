@@ -1,0 +1,73 @@
+{
+  "closed": false,
+  "defaults": {
+    "laps": 1,
+    "mode": "rally",
+    "mood": "day",
+    "wetness": 0.55
+  },
+  "ground": "dirt",
+  "ground_texture": "dirt_2",
+  "hazards": [
+    {
+      "kind": "puddle",
+      "rect": [
+        1360,
+        640,
+        72,
+        24
+      ]
+    }
+  ],
+  "id": "fen_crossing",
+  "modes": [
+    "rally"
+  ],
+  "name": "Fen Crossing",
+  "points": [
+    [
+      355,
+      246
+    ],
+    [
+      741,
+      246
+    ],
+    [
+      1010,
+      493
+    ],
+    [
+      1215,
+      683
+    ],
+    [
+      1505,
+      683
+    ],
+    [
+      1760,
+      916
+    ]
+  ],
+  "reverse_open": true,
+  "road_texture": "grass2",
+  "road_width": 136,
+  "size": [
+    130,
+    77
+  ],
+  "surface": "grass",
+  "zones": [
+    {
+      "rect": [
+        1036,
+        592,
+        321,
+        137
+      ],
+      "surface": "dirt",
+      "texture": "dirt_1"
+    }
+  ]
+}

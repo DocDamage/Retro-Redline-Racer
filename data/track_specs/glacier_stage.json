@@ -1,0 +1,63 @@
+{
+  "closed": false,
+  "defaults": {
+    "laps": 1,
+    "mode": "rally",
+    "mood": "sunset",
+    "wetness": 0.0
+  },
+  "ground": "snow",
+  "ground_texture": "snow",
+  "id": "glacier_stage",
+  "modes": [
+    "rally"
+  ],
+  "name": "Glacier Stage",
+  "points": [
+    [
+      350,
+      300
+    ],
+    [
+      800,
+      300
+    ],
+    [
+      1100,
+      520
+    ],
+    [
+      1500,
+      520
+    ],
+    [
+      1800,
+      760
+    ],
+    [
+      2000,
+      760
+    ]
+  ],
+  "reverse_open": true,
+  "road_texture": "snow_road",
+  "road_width": 140,
+  "size": [
+    140,
+    70
+  ],
+  "surface": "snow",
+  "zones": [
+    {
+      "rect": [
+        1120,
+        400,
+        400,
+        240
+      ],
+      "shape": "patch",
+      "surface": "ice",
+      "texture": "ice"
+    }
+  ]
+}

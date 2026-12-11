@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "tracks": [
+    {
+      "id": "ash_plain",
+      "modes": [
+        "rally"
+      ],
+      "name": "Ash Plain Stage",
+      "revision": "406f1038f258a6cd"
+    },
+    {
+      "id": "ash_plain_reverse",
+      "modes": [
+        "rally"
+      ],
+      "name": "Ash Plain Stage Reverse",
+      "revision": "287b18239539ea67"
+    },
+    {
+      "id": "black_ice_lake",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift"
+      ],
+      "name": "Black Ice Lake",
+      "revision": "df810f4eed67b557"
+    },
+    {
+      "id": "black_ice_lake_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift"
+      ],
+      "name": "Black Ice Lake Reverse",
+      "revision": "d34236fff7e84d1a"
+    },
+    {
+      "id": "boardwalk_sprint",
+      "modes": [
+        "rally"
+      ],
+      "name": "Boardwalk Sprint",
+      "revision": "695c6c823c21d480"
+    },
+    {
+      "id": "boardwalk_sprint_reverse",
+      "modes": [
+        "rally"
+      ],
+      "name": "Boardwalk Sprint Reverse",
+      "revision": "194e35088cadce9b"
+    },
+    {
+      "id": "braking_school",
+      "modes": [
+        "rally"
+      ],
+      "name": "Braking School",
+      "revision": "e03798fa13463683"
+    },
+    {
+      "id": "breakwater",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Breakwater Circuit",
+      "revision": "6dfb26a8694a6617"
+    },
+    {
+      "id": "breakwater_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Breakwater Circuit Reverse",
+      "revision": "896e2a122fd12230"
+    },
+    {
+      "id": "canyon_leap",
+      "modes": [
+        "rally"
+      ],
+      "name": "Canyon Leap",
+      "revision": "a9af9805e88be00e"
+    },
+    {
+      "id": "canyon_leap_reverse",
+      "modes": [
+        "rally"
+      ],
+      "name": "Canyon Leap Reverse",
+      "revision": "f322e918436b0c81"
+    },
+    {
+      "id": "cedar_sprint",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Cedar Sprint",
+      "revision": "19bf135cc63a3603"
+    },
+    {
+      "id": "cedar_sprint_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Cedar Sprint Reverse",
+      "revision": "aec61c4464d64661"
+    },
+    {
+      "id": "club_handling",
+      "modes": [
+        "rally"
+      ],
+      "name": "Club Handling",
+      "revision": "a226012981516a9a"
+    },
+    {
+      "id": "copper_rally",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Copper Rally",
+      "revision": "6ae5fd73fbe2914a"
+    },
+    {
+      "id": "copper_rally_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Copper Rally Reverse",
+      "revision": "0b3e790cb0d69f3b"
+    },
+    {
+      "id": "desert_dunes",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Desert Dunes",
+      "revision": "33887c3ea568ccb0"
+    },
+    {
+      "id": "desert_dunes_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Desert Dunes Reverse",
+      "revision": "348c6c91c45d66c8"
+    },
+    {
+      "id": "fen_crossing",
+      "modes": [
+        "rally"
+      ],
+      "name": "Fen Crossing",
+      "revision": "49045de6df059399"
+    },
+    {
+      "id": "fen_crossing_reverse",
+      "modes": [
+        "rally"
+      ],
+      "name": "Fen Crossing Reverse",
+      "revision": "9c9fc362f7b61647"
+    },
+    {
+      "id": "foundry_ring",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Foundry Ring",
+      "revision": "6955cd613ad33041"
+    },
+    {
+      "id": "foundry_ring_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Foundry Ring Reverse",
+      "revision": "4b32d3bd160696c0"
+    },
+    {
+      "id": "frostbite_ring",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "elimination",
+        "drift"
+      ],
+      "name": "Frostbite Ring",
+      "revision": "9725a3fb902546c8"
+    },
+    {
+      "id": "frostbite_ring_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "elimination",
+        "drift"
+      ],
+      "name": "Frostbite Ring Reverse",
+      "revision": "c4ba46d7db82268e"
+    },
+    {
+      "id": "glacier_stage",
+      "modes": [
+        "rally"
+      ],
+      "name": "Glacier Stage",
+      "revision": "f38cdd0b2cffa8f0"
+    },
+    {
+      "id": "glacier_stage_reverse",
+      "modes": [
+        "rally"
+      ],
+      "name": "Glacier Stage Reverse",
+      "revision": "9741b560d12b5961"
+    },
+    {
+      "id": "harbor_loop",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Harbor Loop",
+      "revision": "ea9fea1d49c1f2a1"
+    },
+    {
+      "id": "harbor_loop_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Harbor Loop Reverse",
+      "revision": "8acca5bb492a1f1c"
+    },
+    {
+      "id": "ledge_road",
+      "modes": [
+        "rally"
+      ],
+      "name": "Ledge Road",
+      "revision": "aba4733379dd4843"
+    },
+    {
+      "id": "ledge_road_reverse",
+      "modes": [
+        "rally"
+      ],
+      "name": "Ledge Road Reverse",
+      "revision": "17aa439284c9a3c5"
+    },
+    {
+      "id": "millbrook_mixed",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Millbrook Mixed",
+      "revision": "9118d8bba1747b25"
+    },
+    {
+      "id": "millbrook_mixed_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Millbrook Mixed Reverse",
+      "revision": "edb63665144c1fcd"
+    },
+    {
+      "id": "overpass_interchange",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "elimination",
+        "drift"
+      ],
+      "name": "Overpass Interchange",
+      "revision": "7cccbb169214147d"
+    },
+    {
+      "id": "overpass_interchange_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "elimination",
+        "drift"
+      ],
+      "name": "Overpass Interchange Reverse",
+      "revision": "1c07a24a674cc228"
+    },
+    {
+      "id": "pine_hollows",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Pine Hollows",
+      "revision": "1e865fb9d29b27c1"
+    },
+    {
+      "id": "pine_hollows_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Pine Hollows Reverse",
+      "revision": "a421ec2bd9be273d"
+    },
+    {
+      "id": "quarry_drift",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Quarry Drift",
+      "revision": "6537d677492cca17"
+    },
+    {
+      "id": "quarry_drift_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Quarry Drift Reverse",
+      "revision": "ddb9a3b32523c721"
+    },
+    {
+      "id": "quarter_mile",
+      "modes": [
+        "drag"
+      ],
+      "name": "Quarter Mile",
+      "revision": "982461feb0c4b513"
+    },
+    {
+      "id": "rainmarket",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Rainmarket",
+      "revision": "8b235201fb034df7"
+    },
+    {
+      "id": "rainmarket_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Rainmarket Reverse",
+      "revision": "d61e0ea7c7277f58"
+    },
+    {
+      "id": "redline_gp",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Redline GP",
+      "revision": "1450b0f78e6be591"
+    },
+    {
+      "id": "redline_gp_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Redline GP Reverse",
+      "revision": "dd0936489f29cc5b"
+    },
+    {
+      "id": "ridge_stage",
+      "modes": [
+        "rally"
+      ],
+      "name": "Ridge Stage",
+      "revision": "fd69b67121b80b64"
+    },
+    {
+      "id": "stonebridge",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Stonebridge Club",
+      "revision": "3da6b0a58b710036"
+    },
+    {
+      "id": "stonebridge_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Stonebridge Club Reverse",
+      "revision": "bd44b189a56739bf"
+    },
+    {
+      "id": "sunbank",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Sunbank Circuit",
+      "revision": "b69da02ac2b747e4"
+    },
+    {
+      "id": "sunbank_reverse",
+      "modes": [
+        "circuit",
+        "time_trial",
+        "drift",
+        "elimination"
+      ],
+      "name": "Sunbank Circuit Reverse",
+      "revision": "35e4fb5bbe682b71"
+    },
+    {
+      "id": "switchback_pass",
+      "modes": [
+        "rally"
+      ],
+      "name": "Switchback Pass",
+      "revision": "8d3e4021f696086c"
+    },
+    {
+      "id": "switchback_pass_reverse",
+      "modes": [
+        "rally"
+      ],
+      "name": "Switchback Pass Reverse",
+      "revision": "1e934db7d654495d"
+    },
+    {
+      "id": "vehicle_lab",
+      "modes": [
+        "circuit"
+      ],
+      "name": "Vehicle Laboratory",
+      "revision": "868dce934e9d5351"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "closed": false,
+  "ground": "grass",
+  "ground_texture": "grass2",
+  "id": "club_handling",
+  "modes": [
+    "rally"
+  ],
+  "name": "Club Handling",
+  "points": [
+    [
+      350,
+      260
+    ],
+    [
+      760,
+      260
+    ],
+    [
+      1040,
+      540
+    ],
+    [
+      1410,
+      540
+    ],
+    [
+      1680,
+      780
+    ]
+  ],
+  "road_width": 144,
+  "size": [
+    120,
+    65
+  ],
+  "surface": "asphalt",
+  "zones": [
+    {
+      "rect": [
+        864,
+        339,
+        236,
+        264
+      ],
+      "surface": "dirt",
+      "texture": "dirt_1"
+    }
+  ]
+}

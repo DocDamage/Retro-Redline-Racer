@@ -1,0 +1,92 @@
+{
+  "closed": true,
+  "defaults": {
+    "laps": 3,
+    "mode": "circuit",
+    "mood": "sunset",
+    "wetness": 0.15
+  },
+  "ground": "sand",
+  "ground_texture": "sand",
+  "hazards": [
+    {
+      "kind": "puddle",
+      "rect": [
+        1456,
+        367,
+        53,
+        36
+      ]
+    }
+  ],
+  "id": "breakwater",
+  "name": "Breakwater Circuit",
+  "pits": [
+    {
+      "heading": 0,
+      "rect": [
+        795,
+        177,
+        182,
+        34
+      ]
+    }
+  ],
+  "points": [
+    [
+      670,
+      235
+    ],
+    [
+      1280,
+      235
+    ],
+    [
+      1490,
+      395
+    ],
+    [
+      1680,
+      395
+    ],
+    [
+      1800,
+      560
+    ],
+    [
+      1640,
+      734
+    ],
+    [
+      1260,
+      734
+    ],
+    [
+      1020,
+      900
+    ],
+    [
+      448,
+      900
+    ],
+    [
+      211,
+      720
+    ],
+    [
+      211,
+      451
+    ],
+    [
+      426,
+      235
+    ]
+  ],
+  "road_texture": "race_track_2",
+  "road_width": 144,
+  "size": [
+    126,
+    70
+  ],
+  "surface": "asphalt"
+}

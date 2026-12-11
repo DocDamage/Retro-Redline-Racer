@@ -1,0 +1,66 @@
+{
+  "closed": false,
+  "defaults": {
+    "laps": 1,
+    "mode": "rally",
+    "mood": "sunset",
+    "wetness": 0.25
+  },
+  "ground": "sand",
+  "ground_texture": "sand_clean",
+  "id": "boardwalk_sprint",
+  "modes": [
+    "rally"
+  ],
+  "name": "Boardwalk Sprint",
+  "points": [
+    [
+      350,
+      240
+    ],
+    [
+      1100,
+      240
+    ],
+    [
+      1394,
+      420
+    ],
+    [
+      1436,
+      680
+    ],
+    [
+      1195,
+      911
+    ],
+    [
+      863,
+      911
+    ],
+    [
+      610,
+      745
+    ]
+  ],
+  "reverse_open": true,
+  "road_texture": "race_track_2",
+  "road_width": 144,
+  "size": [
+    119,
+    81
+  ],
+  "surface": "asphalt",
+  "zones": [
+    {
+      "rect": [
+        1074,
+        878,
+        160,
+        82
+      ],
+      "surface": "sand",
+      "texture": "sand"
+    }
+  ]
+}
