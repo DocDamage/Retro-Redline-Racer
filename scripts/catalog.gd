@@ -8,6 +8,9 @@ var textures: Dictionary = {}
 static var smooth_rotation := true
 static var companion_exists: Dictionary = {}
 
+const HERO_PATH := "res://data/hero_roster.json"
+var featured_cache: Array = []
+
 func load_catalog() -> bool:
 	var value: Variant = read_json(PATH)
 	if not value is Dictionary or value.get("schema", 0) != 1:
@@ -20,6 +23,20 @@ static func read_json(path: String) -> Variant:
 	if not FileAccess.file_exists(path):
 		return null
 	return JSON.parse_string(FileAccess.get_file_as_string(path))
+
+## Featured ("hero") vehicles from tools/pick_hero_roster.py: the hand-drawn cars plus a
+## few representatives per tier. Empty when the file is missing, which means "all".
+func featured_ids() -> Array:
+	if featured_cache.is_empty():
+		var value: Variant = read_json(HERO_PATH)
+		var listed: Array = value.get("vehicles",[]) if value is Dictionary and value.get("schema",0) == 1 else []
+		for id: Variant in listed:
+			if id is String and data.get("vehicles",{}).has(id):featured_cache.append(id)
+		if featured_cache.is_empty():featured_cache = ids()
+	return featured_cache
+
+func is_featured(id: String) -> bool:
+	return featured_ids().has(id)
 
 func ids() -> Array:
 	var keys: Array = data.get("vehicles", {}).keys()

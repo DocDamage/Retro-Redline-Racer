@@ -1288,7 +1288,10 @@ func check_menu_navigation() -> void:
 	check(shell.race == null and shell.car_pick.disabled and shell.livery_pick.item_count == 0,"an empty search prevents race launch without a vehicle")
 	shell.quick_vehicle_search.text = ""
 	shell.quick_vehicle_search.text_changed.emit("")
-	check(shell.car_pick.item_count == shell.assets.ids().size() and not shell.car_pick.disabled,"clearing the search restores the full roster")
+	check(shell.car_pick.item_count == shell.assets.featured_ids().size() and not shell.car_pick.disabled,"clearing the search restores the featured roster")
+	shell.quick_pack.select(0)
+	shell.quick_pack.item_selected.emit(0)
+	check(shell.car_pick.item_count == shell.assets.ids().size(),"All vehicle packs shows the full roster")
 	shell.quick_laps.value = 2
 	shell.quick_racers.value = 4
 	shell.weather_pick.select(2)

@@ -2,7 +2,7 @@ extends Node2D
 class_name RR_RaceSession
 signal completed(result: Dictionary)
 signal audio_cue(cue: String)
-const PHYSICS_REV := "axle-2"
+const PHYSICS_REV := "axle-3"
 const DRIFT_RULE_REV := "drift-chain-2"
 var catalog: RR_Catalog
 var track: RR_Track
@@ -69,7 +69,12 @@ var last_impact_audio := -1.0
 var last_countdown_beat := -1
 var launch_armed: Dictionary = {}
 var steering_assist := false
+## Keyboard steering position per player slot, ramped rather than full lock at a tap.
+var key_steer: Dictionary = {}
 var launch_control := false
+## Optional catch-up: rivals far ahead of the leading player ease off and those far behind
+## push a little harder. Off by default and never used in career or license runs.
+var catch_up := false
 
 func setup(assets: RR_Catalog, track_data: Dictionary, config: Dictionary) -> bool:
 	catalog=assets
@@ -78,6 +83,7 @@ func setup(assets: RR_Catalog, track_data: Dictionary, config: Dictionary) -> bo
 	router.tcs_enabled = bool(config.get("tcs",true))
 	steering_assist = bool(config.get("steering_assist",false))
 	launch_control = bool(config.get("launch_control",false))
+	catch_up = bool(config.get("catch_up",false))
 	mode=str(config.get("mode","circuit"))
 	if mode!="lab" and not RR_TrackLibrary.race_modes(track_data).has(mode):
 		return false
@@ -210,6 +216,7 @@ func setup(assets: RR_Catalog, track_data: Dictionary, config: Dictionary) -> bo
 		if player:
 			camera_targets.append(v)
 		else:
+			ai.derive_traits()
 			drivers[v.id]=ai
 		progress[v.id]={"id":v.id,"name":"Player %d"%(i+1) if player else str(ai.profile.name),"player":player,"laps":0,"valid_laps":0,"next_gate":0,"started":false,"lap_start":0.0,"best":null,"valid":true,"score":0.0,"chain":0.0,"chain_grace":0.0,"drift_frontier":0.0,"drift_impacts":0,"sectors":[],"status":"ACTIVE","time":null,"segment_s":-1.0,"rank_s":-1.0,"resets":0,"last_gate":-1,"vehicle":vid,"livery":chosen}
 		if not RR_Customs.is_stock(look):
@@ -349,9 +356,10 @@ func _physics_process(dt: float) -> void:
 				continue
 			input.launch = timer < 0.9 and launch_armed.get(i,false) and float(input.brake) <= 0.1 and float(input.throttle) >= 0.75
 			if steering_assist:assist_steering(car,p,input)
+			if router.devices.size() > i and router.devices[i] < 0:shape_key_steering(i,car,input,dt)
 		else:
 			var ai: RR_AIDriver = drivers[car.id]
-			input=ai.sample(car,track,vehicles,dt,difficulty,int(p.next_gate),not p.started)
+			input=ai.sample(car,track,vehicles,dt,difficulty*catch_up_scale(p),int(p.next_gate),not p.started)
 			if ai.reset_requested and reset_car(car,p,ai.reset_reason):
 				continue
 			if mode == "pursuit":input = chase(car,input)
@@ -458,6 +466,10 @@ func chase(car: RR_Vehicle, input: Dictionary) -> Dictionary:
 	input.steer = clampf(error*1.8,-1.0,1.0)
 	input.throttle = 1.0 if absf(error) < 1.3 else 0.45
 	input.brake = 0.0
+	# Close to a slow runner, pin it rather than ramming it down the road.
+	if best < BUST_RANGE*0.9 and target.model.velocity.length() < 5.0:
+		input.throttle = 0.0
+		input.brake = 0.6
 	input.boost = lead.length() > 110.0 and absf(error) < 0.3
 	return input
 
@@ -631,6 +643,48 @@ func update_direction(car: RR_Vehicle, progress_row: Dictionary, route_heading: 
 	elapsed = clampf(elapsed + (dt if backwards and facing_against_route else -dt*2.0),0.0,0.9)
 	progress_row.wrong_way_time = elapsed
 	progress_row.wrong_way = elapsed >= (0.18 if progress_row.get("wrong_way",false) else 0.75)
+
+## Pace multiplier for a rival from its distance to the best-placed active player.
+func catch_up_scale(row: Dictionary) -> float:
+	if not catch_up or player_count == 0 or session_context in ["career","license"] or mode not in ["circuit","rally","elimination"]:
+		return 1.0
+	var lead := -INF
+	for slot in range(player_count):
+		var player: Dictionary = progress[vehicles[slot].id]
+		if player.status == "ACTIVE":lead = maxf(lead,float(player.rank_s))
+	if lead == -INF or float(row.rank_s) < 0.0:return 1.0
+	var gap := (float(row.rank_s)-lead)/RR_VehicleModel.PPM
+	if gap > 0.0:
+		return 1.0-0.07*smoothstep(40.0,250.0,gap)
+	return 1.0+0.05*smoothstep(60.0,300.0,-gap)
+
+## Keys are on or off, so the wheel is turned over a fraction of a second instead of
+## snapping to full lock, and returns to centre a little faster. In a slide under throttle,
+## with the steering keys released or already countersteering, a light countersteer toward
+## the direction of travel is added, the way a pad player would catch it with the stick.
+func shape_key_steering(slot: int, car: RR_Vehicle, input: Dictionary, dt: float) -> void:
+	if input.absolute:return
+	var wanted := float(input.steer)
+	var current := float(key_steer.get(slot,0.0))
+	var speed := car.model.velocity.length()
+	# Faster ramps at parking speed, slower ones at pace where small inputs matter.
+	var rate := lerpf(9.0,4.5,clampf(speed/40.0,0.0,1.0))
+	if wanted == 0.0 or signf(wanted) != signf(current):rate *= 1.6
+	current = move_toward(current,wanted,rate*dt)
+	key_steer[slot] = current
+	input.steer = current
+	# Only while driving: a car being shoved with no input is left alone.
+	if speed < 8.0 or car.air > 0.0 or float(input.throttle) < 0.1:return
+	var fwd := Vector2.from_angle(car.model.heading)
+	var slip := fwd.angle_to(car.model.velocity)
+	if absf(slip) < 0.14 or absf(slip) > 1.4:return
+	# Positive steer turns right; a car sliding right of its nose (slip > 0) is caught by
+	# steering right. Never fight a player who is steering the other way, and leave a
+	# player who is already countersteering harder alone.
+	var catch := clampf(slip*1.1,-0.6,0.6)
+	if absf(current) > 0.05 and signf(current) != signf(catch):return
+	if absf(current) >= absf(catch):return
+	input.steer = clampf(current+catch*(1.0-absf(current)*0.5),-1.0,1.0)
 
 func assist_steering(car: RR_Vehicle, row: Dictionary, input: Dictionary) -> void:
 	if input.absolute or absf(float(input.steer)) > 0.7 or car.model.velocity.length() < 7.0 or row.get("wrong_way",false):return

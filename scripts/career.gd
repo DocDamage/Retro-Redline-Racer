@@ -109,9 +109,18 @@ const EVENTS := [
  {"id":"rival_chloe","name":"Nemesis: Chloe Sterling","track":"foundry_ring","mode":"circuit","class":"*","license":"National_D","reward":3400,"laps":4,"rival":"Chloe Sterling","after":["rival_freya"]},
  {"id":"rival_elena","name":"Nemesis: Elena Rossi","track":"redline_gp_reverse","mode":"circuit","class":"*","license":"National_D","reward":4200,"laps":4,"rival":"Elena Rossi","after":["rival_chloe"],"mood":"sunset"},
  {"id":"rival_viktor","name":"Nemesis Final: Viktor Krol","track":"breakwater","mode":"circuit","class":"*","license":"Club_C","reward":7000,"laps":5,"rival":"Viktor Krol","after":["rival_elena"],"mood":"night"}]
+## The career's main road: four chapters that build to the Nemesis final against Viktor
+## Krol and the Endurance GP. Every event stays open; these set the recommended order.
+## Events not listed here are side events.
+const CHAPTERS := [
+ {"name":"Chapter 1 · Rookie","goal":"Win your first cup and catch Kenji Sato's eye.","events":["club_cup","spec_cup","harbor_drag","rival_kenji"]},
+ {"name":"Chapter 2 · National D","goal":"Earn the National D license, then beat Diego and Marcus.","events":["rainmarket_downpour","rally_cup","rival_diego","breakwater_knockout","rival_marcus"]},
+ {"name":"Chapter 3 · Club C","goal":"Take the Club C license, master rain and dirt, and beat Freya and Chloe.","events":["switchback_rally","frostbite_cup","rival_freya","midnight","rival_chloe"]},
+ {"name":"Finale · Class S","goal":"Beat Elena, then Viktor Krol under the lights, and win the Endurance GP.","events":["rival_elena","rival_viktor","endurance"]}]
+
 const LICENSE_TESTS := {
 	"National_D":{"name":"National D · Braking School","track":"braking_school","mode":"rally","vehicle":"Compact_Rally_Hatch","wetness":0.0,"stop_box":[1060,244,86,88],"medals":[11.5,14.5,18.0]},
-	"Club_C":{"name":"Club C · Mixed-surface handling","track":"club_handling","mode":"rally","vehicle":"Hachiroku_Drifter","wetness":0.35,"requires":"National_D","medals":[21.5,25.0,31.0]},
+	"Club_C":{"name":"Club C · Mixed-surface handling","track":"club_handling","mode":"rally","vehicle":"Hachiroku_Drifter","wetness":0.35,"requires":"National_D","medals":[19.5,23.0,28.5]},
 }
 var catalog: RR_Catalog
 var profile: Dictionary
@@ -426,6 +435,56 @@ static func event_vehicle_issue(event: Dictionary, vehicle: String, definition: 
 
 static func matches_event(event: Dictionary, vehicle: String, definition: Dictionary, rating: int) -> bool:
 	return event_vehicle_issue(event,vehicle,definition,rating).is_empty()
+
+## Whether the player has won this event at least once.
+func won_event(event_id: String) -> bool:
+	for entry: Dictionary in profile.get("history",[]):
+		if entry.get("event") == event_id and int(entry.get("place",0)) == 1:
+			return true
+	return false
+
+## Chapter (1-based) that lists the event, or 0 for a side event.
+static func chapter_of(event_id: String) -> int:
+	for i in range(CHAPTERS.size()):
+		if event_id in CHAPTERS[i].events:
+			return i+1
+	return 0
+
+static func event_by_id(event_id: String) -> Dictionary:
+	for event: Dictionary in EVENTS:
+		if event.id == event_id:
+			return event
+	return {}
+
+## Where the player stands on the main road: the current chapter, the next event to win
+## (empty once the finale is won) and how many main-road events are won.
+func story() -> Dictionary:
+	var won := 0
+	var total := 0
+	var next := ""
+	var chapter := CHAPTERS.size()-1
+	for i in range(CHAPTERS.size()):
+		for event_id: String in CHAPTERS[i].events:
+			total += 1
+			if won_event(event_id):
+				won += 1
+			elif next.is_empty():
+				next = event_id
+				chapter = i
+	return {"chapter":chapter,"next":next,"won":won,"total":total}
+
+## One line for the events page: chapter, goal and the next event, with any license it needs.
+func story_line() -> String:
+	var state := story()
+	var chapter: Dictionary = CHAPTERS[int(state.chapter)]
+	if str(state.next).is_empty():
+		return "Career complete · %d/%d main events won. Side events and championships remain open." % [state.won,state.total]
+	var event := event_by_id(str(state.next))
+	var line := "%s · %s\nNext: %s (%d/%d main events won)" % [chapter.name,chapter.goal,event.name,state.won,state.total]
+	var license := str(event.get("license",""))
+	if not license.is_empty() and int(profile.get("licenses",{}).get(license,0)) <= 0:
+		line += "\nNeeds the %s license first." % license.replace("_"," ")
+	return line
 
 func grant_license(id: String,seconds: float,valid_run: bool) -> bool:
 	if not valid_run or not is_finite(seconds) or seconds <= 0.0:return false

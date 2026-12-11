@@ -48254,7 +48254,7 @@
       "source_pack": "top_down_500",
       "specialty": "rain",
       "stats": {
-        "accel": 6.18,
+        "accel": 6.37,
         "bike": false,
         "boost_power": 4.05,
         "boost_regen": 8.19,
@@ -61129,7 +61129,7 @@
       "source_pack": "top_down_500",
       "specialty": "nitro",
       "stats": {
-        "accel": 7.24,
+        "accel": 8.23,
         "bike": false,
         "boost_power": 6.46,
         "boost_regen": 10.9,
@@ -61147,7 +61147,7 @@
         "rating": 585,
         "steer_deg": 32.5,
         "tire_wear": 1.178,
-        "top": 45.1,
+        "top": 46.0,
         "wet_grip": 0.93,
         "wheelbase": 3.472
       },
@@ -100108,7 +100108,7 @@
       "source_pack": "top_down_500",
       "specialty": "dirt",
       "stats": {
-        "accel": 6.04,
+        "accel": 6.6,
         "bike": false,
         "boost_power": 4.28,
         "boost_regen": 7.71,
@@ -101759,7 +101759,7 @@
       "source_pack": "top_down_500",
       "specialty": "brawler",
       "stats": {
-        "accel": 5.56,
+        "accel": 5.73,
         "bike": false,
         "boost_power": 4.21,
         "boost_regen": 9.15,
@@ -112337,7 +112337,7 @@
       "source_pack": "top_down_500",
       "specialty": "dirt",
       "stats": {
-        "accel": 6.1,
+        "accel": 6.28,
         "bike": false,
         "boost_power": 4.49,
         "boost_regen": 7.09,

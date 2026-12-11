@@ -67,6 +67,12 @@ The main menu opens Quick Race, Career, Sandbox, Vehicle Lab, Course Editor, Rep
 
 Sandbox gives you all 26 vehicles and their compatible parts for the current game session. Garage and Dealership test drives return to the same screen without updating the career save.
 
+The Events page follows the career road: four chapters from Rookie to the Nemesis final, with the next event picked for you. Every event stays open; side events are marked.
+
+Quick Race and the Dealership open on **Featured cars**, a curated 45-car roster (`tools/pick_hero_roster.py`). Typing a search still finds any car, and the pack picker shows the full roster.
+
+**Settings → Display and driving → Catch-up** keeps the pack close in Quick Race: rivals far ahead of you ease off slightly and those far behind push a little. It is off by default and never applies in career events.
+
 Career class eligibility uses dry vehicle-lab measurements of acceleration, top speed, braking, and cornering. Installed parts and tuning feed the same simulation used in races. Used condition affects driving while class comparisons use a fully serviced build.
 
 In **Career → Events and licenses**, National D requires braking to a full stop inside the marked box. Club C unlocks after National D and uses a timed asphalt-and-dirt course in the wet. The best medal persists for each test.

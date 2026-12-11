@@ -434,9 +434,9 @@ func verify_split_race(game: Node) -> bool:
 	game.second_device.add_item("QA Controller",9)
 	game.second_device.select(game.second_device.get_item_index(9))
 	game.second_device.item_selected.emit(game.second_device.selected)
-	game.car_pick.select(game.assets.ids().find("Hachiroku_Drifter"))
+	game.car_pick.select(item_index(game.car_pick,"Hachiroku_Drifter"))
 	game.refresh_liveries()
-	game.second_car.select(game.assets.ids().find("Compact_Rally_Hatch"))
+	game.second_car.select(item_index(game.second_car,"Compact_Rally_Hatch"))
 	game.second_car.item_selected.emit(game.second_car.selected)
 	game.second_livery.select(2)
 	var passed := require(game.second_car_setup.visible and game.selected(game.second_livery) == "green","Second player could not select an independent vehicle and livery")
@@ -574,3 +574,10 @@ func verify_career_events(game: Node) -> bool:
 		if FileAccess.file_exists(path+suffix):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
 	return passed
+
+## Pickers list a filtered roster, so find a vehicle by its label rather than its catalog index.
+func item_index(picker: OptionButton, text: String) -> int:
+	for i in range(picker.item_count):
+		if picker.get_item_text(i) == text:
+			return i
+	return -1
