@@ -114,6 +114,7 @@ func record_key(session: RR_RaceSession, car: RR_Vehicle) -> String:
 		session.router.manual,session.router.absolute_mode,session.router.abs_enabled,session.router.tcs_enabled,
 		car.damage_enabled,session.vehicles.size(),session.difficulty,session.seed_value,session.run_config.get("guide",false),
 		session.steering_assist,session.launch_control,session.reset_delay]
+	if session.catch_up:rules.append("catch_up")
 	if session.mode == "drift":
 		rules.append(RR_RaceSession.DRIFT_RULE_REV)
 	rules.append_array(session.weather_record_settings())

@@ -42,6 +42,8 @@ var painted: Dictionary = {}
 var hazards: Array[Dictionary] = []
 var structures := RR_TrackStructures.new()
 var markings: RR_RoadMarkings
+## The line the AI drives, built from the route and the painted road.
+var ai_line: RR_RacingLine
 ## The pit lane beside the start/finish straight, on courses that have one.
 var pit_lane: RR_PitLane
 
@@ -131,6 +133,8 @@ func setup(data: Dictionary, assets: RR_Catalog) -> bool:
 	markings = RR_RoadMarkings.new()
 	add_child(markings)
 	markings.build(self)
+	ai_line = RR_RacingLine.new()
+	ai_line.build(self)
 	if spec.get("pit_lane") is Dictionary:
 		pit_lane = RR_PitLane.new()
 		add_child(pit_lane)

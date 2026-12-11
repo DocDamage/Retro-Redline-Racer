@@ -3,7 +3,7 @@ class_name RR_PlayerSettings
 
 const PATH := "user://settings/display.json"
 const DEFAULTS := {"fullscreen":false,"vsync":true,"effects":2,"camera":0,"smoothing":true,"reduced_motion":false,"sprite_residual":false,"crt_scanlines":false,"atmosphere":false,"underglow":0,
-	"manual":false,"absolute":false,"rumble":true,"abs":true,"tcs":true,"damage":true,"steering_assist":false,
+	"manual":false,"absolute":false,"rumble":true,"abs":true,"tcs":true,"damage":true,"steering_assist":false,"catch_up":false,
 	"launch_control":false,"guide":false,"hud_position":true,"hud_timing":true,"hud_instruments":true,
 	"hud_meters":true,"hud_minimap":true,"hud_rpm":false,"hud_large_text":false,"hud_high_contrast":false,
 	"color_grade":0,"pixel_mode":false,"speed_effects":true,"smooth_rotation":true}

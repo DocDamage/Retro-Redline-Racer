@@ -61,6 +61,22 @@ static func grip_for(name: String, wetness: float, stats: Dictionary) -> float:
 static func tire_force(fx: float, fy: float, limit: float) -> Vector2:
 	return Vector2(fx, fy).limit_length(maxf(0.0,limit))
 
+## How much grip is lost once a tire slides well past its peak. Paved surfaces fall off
+## more sharply than loose ones, where a sliding tire keeps digging in.
+const SLIDE_LOSS := {"asphalt":0.22,"dirt":0.12,"grass":0.12,"sand":0.10,"snow":0.10,"mud":0.10,"ice":0.08,"offtrack":0.12}
+
+## Front lateral grip curve, as a fraction of the friction limit, for slip x = slip angle /
+## the angle where the linear force would reach the limit. It follows the linear force at
+## small slip, rounds over to a peak around x = 1.4, then falls away as the tire slides.
+static func slip_curve(x: float, loss: float) -> float:
+	x = absf(x)
+	var rise := x/pow(1.0+pow(x,8.0),0.125)
+	return rise*(1.0-loss*smoothstep(1.4,3.5,x))
+
+## Grip still available to an axle sliding at slip x, as a fraction of its friction limit.
+static func slide_grip(x: float, loss: float) -> float:
+	return 1.0-loss*smoothstep(1.4,3.5,absf(x))
+
 func step(input: Dictionary, front_surface: String, rear_surface: String, wet: float, dt: float, draft: float = 0.0, front_grip: float = 1.0, rear_grip: float = 1.0) -> Vector2:
 	var fwd := Vector2.from_angle(heading)
 	var right := fwd.orthogonal() * -1.0 # Vector2.orthogonal is (y,-x); local right is (-y,x).
@@ -139,7 +155,13 @@ func step(input: Dictionary, front_surface: String, rear_surface: String, wet: f
 	# At parking speeds the kinematic steering model supplies yaw. Fade the
 	# slip forces in as the tires roll so steering at rest cannot consume grip.
 	var slip_weight := smoothstep(0.0, 3.0, absf(u))
-	var fyf := -af*nf*stiffness*slip_weight
+	# Slip measured against the angle where the linear force would reach the limit.
+	var xf := af*stiffness/maxf(muf,0.05)
+	var loss_f := float(SLIDE_LOSS.get(front_surface,0.12))
+	var fyf := -signf(af)*muf*nf*slip_curve(xf,loss_f)*slip_weight
+	# The rear keeps a plain saturating curve, so slides settle instead of snapping into a
+	# spin. Only the steered front tire has a peak: too much lock scrubs the front wide,
+	# and steering back toward the slide brings its grip back.
 	var fyr := -ar*nr*stiffness*slip_weight
 	var bias := clampf(float(stats.get("brake_bias",0.62)),0.35,0.75) if brake>0.1 and not reversing else float(stats.front_drive)
 	# AWD split can redistribute longitudinal demand when one axle has spare traction.
@@ -154,7 +176,7 @@ func step(input: Dictionary, front_surface: String, rear_surface: String, wet: f
 	if input.get("tcs",true) and throttle>0.1:
 		fxf = minf(fxf,muf*nf*.95)
 		fxr = minf(fxr,mur*nr*.95)
-	var tf := tire_force(fxf,fyf,muf*nf).rotated(delta)
+	var tf := tire_force(fxf,fyf,muf*nf*slide_grip(xf,loss_f)).rotated(delta)
 	var tr := tire_force(fxr,fyr,mur*nr)
 	# Semi-implicit yaw integrator. A low-speed bicycle blend avoids oscillating when parking.
 	var inertia := mass*wb*wb*(0.24 if bike else 0.29)
